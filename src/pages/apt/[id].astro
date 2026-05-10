@@ -1,0 +1,36 @@
+---
+import apartments from '../../data/apartments.json';
+
+export async function getStaticPaths() {
+  return apartments.map((apt) => ({
+    params: { id: apt.id },
+    props: { apt },
+  }));
+}
+const { apt } = Astro.props;
+---
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{apt.name} 입주청소 | 바른케어 24</title>
+</head>
+<body class="bg-white">
+    <main class="max-w-3xl mx-auto py-20 px-6">
+        <a href="/" class="text-gray-400 mb-8 inline-block">← 메인으로 돌아가기</a>
+        <h1 class="text-4xl font-bold mb-4">{apt.name} <br/><span class="text-blue-600">정밀 데이터 케어</span></h1>
+        <div class="bg-blue-50 p-8 rounded-3xl my-10">
+            <h2 class="font-bold text-lg mb-4 italic">"전문가 전언"</h2>
+            <p class="text-blue-900 leading-relaxed">{apt.tip}</p>
+        </div>
+        <div class="border-t pt-10">
+            <h3 class="font-bold mb-4">단지 정보 기반 맞춤 공정</h3>
+            <ul class="space-y-3 text-gray-600">
+                <li>• {apt.year}년식 자재 노후도 분석 완료</li>
+                <li>• {apt.total} 대단지 전담팀 매칭</li>
+                <li>• 친환경 데이터 세제 시퀀스 적용</li>
+            </ul>
+        </div>
+        <button class="mt-12 w-full bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg">상담 예약하기</button>
+    </main>
+</body>
+</html>

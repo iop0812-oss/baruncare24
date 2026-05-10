@@ -1,0 +1,85 @@
+---
+import apartments from '../data/apartments.json';
+---
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>바른케어 24 | 프리미엄 데이터 홈케어</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+</head>
+<body class="bg-[#fbfbfd] text-[#1d1d1f] antialiased font-['Pretendard']">
+    
+    <nav class="fixed w-full top-0 bg-white/80 backdrop-blur-xl border-b border-gray-100 z-[100]">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                    <span class="text-white font-black text-xl">B</span>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="text-[18px] font-black tracking-tighter text-gray-900">BARUN CARE 24</span>
+                    <span class="text-[10px] font-bold text-blue-500 tracking-[0.2em] mt-0.5">PREMIUM STANDARD</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex gap-10 text-[15px] font-semibold text-gray-500">
+                <a href="#" class="hover:text-blue-600 transition">솔루션</a>
+                <a href="#" class="hover:text-blue-600 transition">데이터 리포트</a>
+                <a href="#" class="hover:text-blue-600 transition">예약하기</a>
+            </div>
+            
+            <button class="bg-gray-900 hover:bg-black text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all active:scale-95 shadow-md">
+                10초 견적
+            </button>
+        </div>
+    </nav>
+
+    <section class="relative h-[90vh] flex items-center justify-center overflow-hidden bg-black">
+        <div class="absolute inset-0 z-0">
+            <img src="/hero.jpg" alt="바른케어 24 배경" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#fbfbfd]"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 mt-10">
+            <h1 class="text-6xl md:text-8xl font-black mb-8 tracking-tight text-white leading-[1.05]">
+                공간의 본질을 <br/> <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-300">데이터</span>로 복원하다
+            </h1>
+            <p class="text-gray-300 text-xl md:text-2xl mb-12 max-w-3xl mx-auto font-medium leading-relaxed">
+                수도권 1,500개 주요 단지별 구조 데이터를 기반으로 한 <br class="hidden md:block"/> 초정밀 프리미엄 케어, 바른케어 24
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <button class="w-full sm:w-auto bg-blue-600 text-white px-12 py-5 rounded-2xl font-black text-lg hover:bg-blue-700 transition shadow-2xl shadow-blue-500/20">지금 예약하기</button>
+                <button class="w-full sm:w-auto bg-white/10 backdrop-blur-lg text-white border border-white/30 px-12 py-5 rounded-2xl font-bold text-lg hover:bg-white/20 transition">데이터 리포트 보기</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+                <div>
+                    <span class="text-blue-600 font-bold tracking-widest uppercase text-sm mb-3 block">Data Intelligence</span>
+                    <h2 class="text-5xl font-black tracking-tight text-gray-900">실시간 데이터 분석 단지</h2>
+                </div>
+                <p class="text-gray-400 text-lg max-w-md">수도권 주요 신축 및 대단지 아파트의 자재 특성을 분석하여 최적의 공법을 제안합니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                {apartments.map((apt) => (
+                    <a href={`/apt/${apt.id}`} class="group relative p-12 bg-white rounded-[3rem] border border-gray-100 hover:border-blue-100 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] transition-all duration-500 text-left">
+                        <div class="flex justify-between items-start mb-10">
+                            <div class="bg-gray-50 text-gray-400 text-[11px] font-bold px-4 py-1.5 rounded-full border border-gray-100">ST-24 CODE ACTIVE</div>
+                            <div class="text-2xl group-hover:translate-x-2 transition-transform text-blue-600">→</div>
+                        </div>
+                        <h3 class="font-black text-3xl mb-4 tracking-tight group-hover:text-blue-600 transition-colors">{apt.name}</h3>
+                        <p class="text-gray-400 text-sm mb-8 leading-relaxed">{apt.year}년 준공 | {apt.total} 세대 <br/> 해당 단지 특화 공정 분석 완료</p>
+                        <div class="inline-flex items-center gap-2 text-blue-600 font-extrabold text-sm border-b-2 border-blue-100 pb-1">
+                            리포트 전문 읽기
+                        </div>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+</body>
+</html>
